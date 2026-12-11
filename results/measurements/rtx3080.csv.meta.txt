@@ -1,0 +1,16 @@
+gpu_label        rtx3080
+device           NVIDIA GeForce RTX 3080  (CC 8.6, 68 SMs, 9877 MiB, L2 5120 KiB)
+driver           590.48.01  (CUDA driver API 13010)
+cuda runtime     12000   cuBLAS 120002   nvcc 12.0
+power limit      370.0 W   max SM clock 2100 MHz
+sizes            128 256 384 512 768 1024 1536 2048 3072 4096 6144 8192
+
+kernel naive_gemm_kernel            threads/block=1024 regs/thread= 40 static_smem=     0 B local(spill)=0 B  max_blocks/SM= 1  theor_occupancy=66.7%
+kernel tiled_gemm_kernel (T=32)     threads/block=1024 regs/thread= 38 static_smem=  8192 B local(spill)=0 B  max_blocks/SM= 1  theor_occupancy=66.7%
+kernel systolic_os_kernel           threads/block= 256 regs/thread= 36 static_smem=  2048 B local(spill)=0 B  max_blocks/SM= 6  theor_occupancy=100.0%
+kernel systolic_wavefront_kernel    threads/block= 256 regs/thread= 32 static_smem=  2048 B local(spill)=0 B  max_blocks/SM= 6  theor_occupancy=100.0%
+kernel systolic_advanced_kernel     threads/block=  64 regs/thread= 62 static_smem= 16384 B local(spill)=0 B  max_blocks/SM= 5  theor_occupancy=20.8%
+N=128  cuBLAS pedantic vs CPU reference: max_rel_err = 3.879e-07
+N=256  cuBLAS pedantic vs CPU reference: max_rel_err = 5.645e-07
+N=384  cuBLAS pedantic vs CPU reference: max_rel_err = 9.306e-07
+N=512  cuBLAS pedantic vs CPU reference: max_rel_err = 9.086e-07

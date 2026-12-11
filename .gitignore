@@ -1,0 +1,12 @@
+# build outputs
+bench_all
+bench_all.exe
+*.exp
+*.lib
+*.obj
+*.o
+standalone/
+# new runs
+results/new/
+# Nsight Compute full reports (large)
+*.ncu-rep

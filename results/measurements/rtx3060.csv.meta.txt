@@ -1,0 +1,16 @@
+gpu_label        rtx3060
+device           NVIDIA GeForce RTX 3060  (CC 8.6, 28 SMs, 12287 MiB, L2 2304 KiB)
+driver           610.74  (CUDA driver API 13030)
+cuda runtime     13030   cuBLAS 130201   nvcc 13.1
+power limit      170.0 W   max SM clock 2130 MHz
+sizes            128 256 384 512 768 1024 1536 2048 3072 4096 6144 8192
+
+kernel naive_gemm_kernel            threads/block=1024 regs/thread= 40 static_smem=     0 B local(spill)=0 B  max_blocks/SM= 1  theor_occupancy=66.7%
+kernel tiled_gemm_kernel (T=32)     threads/block=1024 regs/thread= 38 static_smem=  8192 B local(spill)=0 B  max_blocks/SM= 1  theor_occupancy=66.7%
+kernel systolic_os_kernel           threads/block= 256 regs/thread= 38 static_smem=  2048 B local(spill)=0 B  max_blocks/SM= 6  theor_occupancy=100.0%
+kernel systolic_wavefront_kernel    threads/block= 256 regs/thread= 26 static_smem=  2048 B local(spill)=0 B  max_blocks/SM= 6  theor_occupancy=100.0%
+kernel systolic_advanced_kernel     threads/block=  64 regs/thread= 63 static_smem= 16384 B local(spill)=0 B  max_blocks/SM= 5  theor_occupancy=20.8%
+N=128  cuBLAS pedantic vs CPU reference: max_rel_err = 4.347e-07
+N=256  cuBLAS pedantic vs CPU reference: max_rel_err = 5.678e-07
+N=384  cuBLAS pedantic vs CPU reference: max_rel_err = 9.272e-07
+N=512  cuBLAS pedantic vs CPU reference: max_rel_err = 9.486e-07
