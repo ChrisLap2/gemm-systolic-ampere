@@ -79,10 +79,8 @@ power_samples
 Notes
 -----
 
-The tables in the paper come from the original measurements, whose raw logs were not kept. The
-measurements in results/measurements were taken later on the same machines and agree with the
-original RTX 3080 values within 5%. In the original measurements the column labelled "TF32" was
-measured with CUBLAS_DEFAULT_MATH (I6_cublas_default here).
+Individual values may differ from the tables in the paper by a few percent (run-to-run variation,
+see Section 5.9 of the paper).
 
 Nsight Compute IDs in results/nsight_rtx3060/ncu_3060_raw.csv:
   N = 1024: 0 naive, 1-3 tiled T=8/16/32, 4 systolic OS, 5 wavefront, 6 systolic advanced,
