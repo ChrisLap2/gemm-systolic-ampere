@@ -88,5 +88,6 @@ Nsight Compute IDs in results/nsight_rtx3060/ncu_3060_raw.csv:
   N = 4096: 47 naive, 48-50 tiled T=8/16/32, 51 systolic OS, 52 systolic advanced,
             53 cuBLAS default, 54 cuBLAS TF32, 55 cuBLAS pedantic, 56-69 Strassen (partial)
 
-The full Nsight Compute report (.ncu-rep, about 570 MB, opens with Nsight Compute) is available at
-https://drive.google.com/file/d/1AYuE-4B6a6kZiU0QX2rUflz_fTflOFE9/view
+The full Nsight Compute report (.ncu-rep, about 570 MB, Nsight Compute 2025.4 or later) is attached
+to release v1.0:
+https://github.com/ChrisLap2/gemm-systolic-ampere/releases/download/v1.0/gemm_ncu_3060_public.ncu-rep
